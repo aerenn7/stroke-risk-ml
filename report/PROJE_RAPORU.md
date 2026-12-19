@@ -4,6 +4,7 @@
 **Öğretim Üyesi:** Doç. Dr. M. Erdem İsenkul  
 **Hazırlayan:** Ahmet Eren Karagöz — 1306230001  
 **Tarih:** Aralık 2026  
+**Canlı Web Uygulaması:** [https://aerenn7-stroke-risk.streamlit.app/](https://aerenn7-stroke-risk.streamlit.app/)  
 **Veri Seti Kaynağı:** [Kaggle — Stroke Prediction Dataset (fedesoriano)](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)
 
 ---

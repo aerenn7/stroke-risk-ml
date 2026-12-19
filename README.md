@@ -1,12 +1,13 @@
 # 🩺 İnme (Stroke) Riski Tahmin ve Karar Destek Sistemi
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B.svg)](https://streamlit.io/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Canl%C4%B1%20Uygulama-FF4B4B.svg)](https://aerenn7-stroke-risk.streamlit.app/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-Pipeline-F7931E.svg)](https://scikit-learn.org/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Tuned-1D3557.svg)](https://xgboost.readthedocs.io/)
 
 **Makine Öğrenmesi Dönem Projesi** kapsamında geliştirilen bu proje, Kaggle **Stroke Prediction Dataset** verilerini kullanarak bireylerin inme (stroke) riskini tahmin eden uçtan uca bir makine öğrenmesi hattı ve **SHAP açıklanabilirliğine sahip Streamlit web uygulaması** sunar.
 
+- **🚀 Canlı Web Uygulaması:** [https://aerenn7-stroke-risk.streamlit.app/](https://aerenn7-stroke-risk.streamlit.app/)
 - **Veri Seti (Kaggle):** [fedesoriano/stroke-prediction-dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)
 - **Proje Raporu:** [report/PROJE_RAPORU.md](report/PROJE_RAPORU.md)
 - **Keşifçi Analiz & Modelleme Defteri:** [notebooks/01_eda_and_modeling.ipynb](notebooks/01_eda_and_modeling.ipynb)
