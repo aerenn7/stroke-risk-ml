@@ -9,7 +9,7 @@
 
 - **Veri Seti (Kaggle):** [fedesoriano/stroke-prediction-dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)
 - **Proje Raporu:** [report/PROJE_RAPORU.md](report/PROJE_RAPORU.md)
-- **Final Sınavı Çalışma Özeti:** [report/FINAL_SINAV_OZETI.md](report/FINAL_SINAV_OZETI.md)
+- **Keşifçi Analiz & Modelleme Defteri:** [notebooks/01_eda_and_modeling.ipynb](notebooks/01_eda_and_modeling.ipynb)
 - **Öğrenci:** Ahmet Eren Karagöz (`1306230001`)
 
 ---
@@ -20,7 +20,7 @@
 - **Sınıf Dengesizliği Çözümü (19.5:1):** Accuracy tuzağını (Dummy Baseline = %95.11 Accuracy, %0 Recall) aşmak için sınıf ağırlıklandırma (`class_weight`, `scale_pos_weight`), CV-içi `SMOTE` ve Youden's J tabanlı eşik optimizasyonu uygulanmıştır.
 - **6 Farklı Algoritma + Hiperparametre Optimizasyonu:** Logistic Regression, Random Forest, XGBoost, LightGBM, SVM (RBF) ve MLP + SMOTE modelleri 5-katlı Stratified Cross-Validation, `GridSearchCV` ve `RandomizedSearchCV` ile karşılaştırılmıştır.
 - **Açıklanabilir Yapay Zeka (SHAP):** Hem global özellik önemi hem de web uygulamasında her hasta için kişiselleştirilmiş yerel SHAP açıklaması sunulur.
-- **4 Sekmeli Streamlit Web Uygulaması:** Canlı risk tahmini, interaktif EDA, model karşılaştırma panosu ve metodoloji özeti.
+- **4 Sekmeli Streamlit Web Uygulaması:** Canlı risk tahmini, en iyi 3 optimize modelin (XGBoost, Logistic Regression, Random Forest) anlık yan yana karşılaştırması, interaktif EDA, model karşılaştırma panosu ve metodoloji özeti.
 
 ---
 
@@ -65,8 +65,7 @@ stroke-risk-ml/
 │   └── 01_eda_and_modeling.ipynb  # Adım adım keşifçi analiz ve modelleme defteri
 ├── report/
 │   ├── figures/                   # Rapor ve README için 9 adet yüksek çözünürlüklü grafik
-│   ├── PROJE_RAPORU.md            # Detaylı akademik proje raporu
-│   └── FINAL_SINAV_OZETI.md       # Makine öğrenmesi kavramları çalışma rehberi
+│   └── PROJE_RAPORU.md            # Detaylı akademik proje raporu
 ├── src/
 │   ├── data_loader.py             # Kaggle veri indirme ve yükleme
 │   ├── eda.py                     # EDA istatistik ve grafik üretimi

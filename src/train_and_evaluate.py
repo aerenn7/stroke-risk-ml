@@ -703,10 +703,27 @@ def main() -> None:
         best_estimator, X_train, X_test
     )
 
-    # 7. Save model artifact bundle
-    # Store compact background sample for fast local SHAP explanations in Streamlit
+    # 7. Save model artifact bundle (best model + top 3 tuned models for live comparison)
     rng = np.random.default_rng(RANDOM_STATE)
     bg_idx = rng.choice(len(X_train_trans), size=min(200, len(X_train_trans)), replace=False)
+
+    top_model_names = ["XGBoost", "Logistic Regression", "Random Forest"]
+    top_models_bundle = {}
+    for m_name in top_model_names:
+        entry = final_models_registry[m_name]
+        est = entry["estimator"]
+        m_pre = est.named_steps["preprocessor"]
+        m_X_trans = m_pre.transform(X_train)
+        top_models_bundle[m_name] = {
+            "model_name": m_name,
+            "pipeline": est,
+            "optimal_threshold": entry["optimal_threshold"],
+            "transformed_feature_names": list(m_pre.get_feature_names_out()),
+            "shap_background": m_X_trans[bg_idx],
+            "cv_roc_auc": entry["cv_roc_auc"],
+            "test_metrics": entry["test_metrics_optimal_thr"],
+        }
+
     model_bundle = {
         "model_name": best_model_name,
         "pipeline": best_estimator,
@@ -716,6 +733,8 @@ def main() -> None:
         "shap_background": X_train_trans[bg_idx],
         "cv_roc_auc": best_entry["cv_roc_auc"],
         "test_metrics": best_entry["test_metrics_optimal_thr"],
+        "available_models": top_model_names,
+        "models": top_models_bundle,
     }
     joblib.dump(model_bundle, MODELS_DIR / "best_model.joblib")
 

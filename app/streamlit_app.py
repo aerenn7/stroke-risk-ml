@@ -21,7 +21,12 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.data_loader import KAGGLE_DATASET_URL, load_raw_data
-from src.predict import FEATURE_LABELS_TR, load_model_bundle, predict_patient
+from src.predict import (
+    FEATURE_LABELS_TR,
+    load_model_bundle,
+    predict_all_models,
+    predict_patient,
+)
 
 MODELS_DIR = PROJECT_ROOT / "models"
 
@@ -229,13 +234,36 @@ tab1, tab2, tab3, tab4 = st.tabs(
 with tab1:
     st.subheader("Hasta Bilgilerini Girin veya Hazır Senaryo Seçin")
 
-    preset_choice = st.radio(
-        "Hızlı Test Senaryosu:",
-        options=list(PRESETS.keys()),
-        horizontal=True,
-        index=2,
-    )
+    col_ctrl1, col_ctrl2 = st.columns([1.4, 1.0], gap="large")
+    with col_ctrl1:
+        preset_choice = st.radio(
+            "Hızlı Test Senaryosu:",
+            options=list(PRESETS.keys()),
+            horizontal=True,
+            index=2,
+        )
+    with col_ctrl2:
+        available_models = bundle.get("available_models", [bundle["model_name"]])
+        selected_model_key = st.selectbox(
+            "Tahmin Modeli (En İyi 3 Optimize Model):",
+            options=available_models,
+            index=0,
+            format_func=lambda m: (
+                f"{m} (En İyi — CV AUC: {bundle['models'][m]['cv_roc_auc']:.4f})"
+                if m == bundle["model_name"] and "models" in bundle
+                else (
+                    f"{m} (CV AUC: {bundle['models'][m]['cv_roc_auc']:.4f})"
+                    if "models" in bundle and m in bundle["models"]
+                    else m
+                )
+            ),
+        )
     default_vals = PRESETS[preset_choice] or PRESETS["🟠 Orta Riskli Yetişkin"]
+    active_model_thr = (
+        float(bundle["models"][selected_model_key]["optimal_threshold"])
+        if "models" in bundle and selected_model_key in bundle["models"]
+        else float(bundle["optimal_threshold"])
+    )
 
     col_form, col_result = st.columns([1.15, 1.0], gap="large")
 
@@ -313,10 +341,10 @@ with tab1:
                 )
 
             custom_thr = st.slider(
-                "Karar Eşiği (Tarama Hassasiyeti — Varsayılan Optimal: %41.0)",
+                f"Karar Eşiği (Tarama Hassasiyeti — {selected_model_key} Optimal: %{active_model_thr*100:.1f})",
                 min_value=0.15,
                 max_value=0.75,
-                value=float(bundle["optimal_threshold"]),
+                value=active_model_thr,
                 step=0.01,
                 help="Düşük eşik daha fazla yüksek riskli hastayı yakalar (yüksek Recall), yüksek eşik yanlış alarmları azaltır.",
             )
@@ -333,7 +361,8 @@ with tab1:
         "Residence_type": residence_type,
         "smoking_status": smoking_status,
     }
-    prediction = predict_patient(patient_input, bundle=bundle)
+    prediction = predict_patient(patient_input, bundle=bundle, model_key=selected_model_key)
+    all_model_preds = predict_all_models(patient_input, bundle=bundle)
 
     # Apply interactive threshold override cleanly
     prob = prediction["probability"]
@@ -396,6 +425,16 @@ with tab1:
             st.plotly_chart(gauge_fig, width="stretch")
             st.info(advice)
 
+            st.markdown("##### 🔀 En İyi 3 Optimize Modelin Aynı Hasta İçin Tahmini")
+            mc_cols = st.columns(len(all_model_preds))
+            for col_mc, mp in zip(mc_cols, all_model_preds):
+                col_mc.metric(
+                    label=mp["model"],
+                    value=f"%{mp['probability_pct']:.1f}",
+                    delta=mp["risk_tier"],
+                    delta_color="inverse" if mp["risk_tier"] == "Yüksek Risk" else "off",
+                )
+
     # Local SHAP Explanation Card
     st.markdown("#### 🔍 Bu Tahmini En Çok Hangi Faktörler Etkiledi? (Yerel SHAP Açıklaması)")
     shap_df = pd.DataFrame(prediction["local_shap"])
@@ -427,8 +466,8 @@ with tab1:
     shap_fig.add_vline(x=0, line_width=1.2, line_color="#475569")
     st.plotly_chart(shap_fig, width="stretch")
     st.caption(
-        "Not: Tuned XGBoost modeli aşırı öğrenmeyi (overfitting) önlemek için sığ karar ağaçları "
-        "(max_depth=2) kullandığından, sıfır katkılı değişkenler bu hastanın karar yolunda aktif rol oynamamıştır."
+        f"Aktif model: **{selected_model_key}**. Sığ düzenlileştirilmiş XGBoost (max_depth=2) en baskın 4 klinik "
+        "faktöre odaklanırken, Logistic Regression ve Random Forest tüm klinik faktörlerin katkısını ayrı ayrı yansıtır."
     )
 
 

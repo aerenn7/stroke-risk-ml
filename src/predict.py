@@ -85,16 +85,25 @@ def _compute_local_shap(bundle: dict, input_df: pd.DataFrame) -> dict[str, float
     return {k: round(v, 4) for k, v in grouped.items()}
 
 
-def predict_patient(patient_data: dict, bundle: dict | None = None) -> dict:
+def predict_patient(
+    patient_data: dict,
+    bundle: dict | None = None,
+    model_key: str | None = None,
+) -> dict:
     """Predict stroke risk probability, risk tier, and local SHAP explanation."""
     if bundle is None:
         bundle = load_model_bundle()
 
+    if model_key and "models" in bundle and model_key in bundle["models"]:
+        active = bundle["models"][model_key]
+    else:
+        active = bundle
+
     row = {col: patient_data[col] for col in ALL_FEATURES}
     input_df = pd.DataFrame([row])
 
-    pipeline = bundle["pipeline"]
-    threshold = float(bundle["optimal_threshold"])
+    pipeline = active["pipeline"]
+    threshold = float(active["optimal_threshold"])
     proba = float(pipeline.predict_proba(input_df)[0, 1])
     pred_class = int(proba >= threshold)
 
@@ -108,7 +117,7 @@ def predict_patient(patient_data: dict, bundle: dict | None = None) -> dict:
         risk_tier = "Düşük Risk"
         risk_color = "#2A9D8F"
 
-    shap_by_feature = _compute_local_shap(bundle, input_df)
+    shap_by_feature = _compute_local_shap(active, input_df)
     shap_records = [
         {
             "feature_key": k,
@@ -121,7 +130,7 @@ def predict_patient(patient_data: dict, bundle: dict | None = None) -> dict:
     shap_records.sort(key=lambda r: abs(r["shap_value"]), reverse=True)
 
     return {
-        "model_name": bundle["model_name"],
+        "model_name": active["model_name"],
         "probability": round(proba, 4),
         "probability_pct": round(proba * 100, 1),
         "threshold": threshold,
@@ -131,3 +140,34 @@ def predict_patient(patient_data: dict, bundle: dict | None = None) -> dict:
         "risk_color": risk_color,
         "local_shap": shap_records,
     }
+
+
+def predict_all_models(patient_data: dict, bundle: dict | None = None) -> list[dict]:
+    """Return fast side-by-side predictions across all available tuned models."""
+    if bundle is None:
+        bundle = load_model_bundle()
+
+    row = {col: patient_data[col] for col in ALL_FEATURES}
+    input_df = pd.DataFrame([row])
+
+    models_dict = bundle.get("models", {bundle["model_name"]: bundle})
+    results = []
+    for name, m in models_dict.items():
+        proba = float(m["pipeline"].predict_proba(input_df)[0, 1])
+        thr = float(m["optimal_threshold"])
+        if proba >= thr:
+            tier = "Yüksek Risk"
+        elif proba >= thr * 0.55:
+            tier = "Orta Risk"
+        else:
+            tier = "Düşük Risk"
+        results.append(
+            {
+                "model": name,
+                "cv_roc_auc": m["cv_roc_auc"],
+                "probability_pct": round(proba * 100, 1),
+                "threshold_pct": round(thr * 100, 1),
+                "risk_tier": tier,
+            }
+        )
+    return results

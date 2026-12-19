@@ -148,6 +148,8 @@ Tıbbi karar destek sistemlerinde modelin yalnızca tahmin üretmesi değil, kar
 3. **Vücut Kitle İndeksi (`bmi`):** Ortalama |SHAP| = `0.0733`
 4. **Hipertansiyon (`hypertension`):** Ortalama |SHAP| = `0.0603`
 
+**Çoklu Doğrusal Bağlantı (Multicollinearity) ve Düzenlileştirme Gözlemi:** En iyi model olan `Tuned XGBoost`, aşırı öğrenmeyi engellemek için sığ karar ağaçları (`max_depth=2`) ve düzenlileştirme kullandığından tahmin gücünü en belirleyici 4 klinik değişkende (`age`, `avg_glucose_level`, `bmi`, `hypertension`) yoğunlaştırmaktadır. `heart_disease` ve `smoking_status` değişkenleri özellikle `age` ile korelasyonlu olduğundan sığ ağaç bölmelerinde daha az yer bulmaktadır. Buna karşın `Tuned Logistic Regression` (CV ROC-AUC: `0.8392`) tüm klinik değişkenlere doğrusal ağırlık atamaktadır. Bu farkı kullanıcıların canlı olarak gözlemleyebilmesi için web uygulamasında en iyi 3 optimize model arasında anlık geçiş ve yan yana karşılaştırma desteği sunulmuştur.
+
 ![SHAP Global Özellik Önemi](figures/09_shap_summary.png)
 
 ---
@@ -156,7 +158,7 @@ Tıbbi karar destek sistemlerinde modelin yalnızca tahmin üretmesi değil, kar
 
 Eğitilen tüm ön işleme + sınıflandırıcı boru hattı (`models/best_model.joblib`), **Streamlit** ile geliştirilen 4 sekmeli interaktif web uygulamasına ([app/streamlit_app.py](../app/streamlit_app.py)) entegre edilmiştir:
 
-1. **🩺 Risk Tahmini Sekmesi:** Kullanıcı dostu Türkçe giriş formu, 3 hazır klinik senaryo (Düşük / Orta / Yüksek risk), anlık risk yüzdesi kadranı (Plotly Gauge), ayarlanabilir tarama eşiği kaydırıcısı ve **hastaya özel yerel SHAP açıklama grafiği**.
+1. **🩺 Risk Tahmini Sekmesi:** Kullanıcı dostu Türkçe giriş formu, 3 hazır klinik senaryo (Düşük / Orta / Yüksek risk), **en iyi 3 optimize model (XGBoost, Logistic Regression, Random Forest) arasında canlı geçiş ve yan yana tahmin karşılaştırması**, anlık risk yüzdesi kadranı (Plotly Gauge), ayarlanabilir tarama eşiği kaydırıcısı ve **hastaya özel yerel SHAP açıklama grafiği**.
 2. **📊 Veri Analizi (EDA) Sekmesi:** İnteraktif dağılım histogramları, kategorik risk oranları ve eksik veri bulgusu.
 3. **🤖 Model Karşılaştırması Sekmesi:** 7 modelin metrik tablosu, interaktif ROC eğrileri, hiperparametre optimizasyonu öncesi/sonrası grafiği, model seçilebilir karmaşıklık matrisi ve global SHAP grafiği.
 4. **📘 Metodoloji & Hakkında Sekmesi:** Projenin tüm teknik akışı ve tıbbi sorumluluk reddi bildirimi.
