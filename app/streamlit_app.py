@@ -125,14 +125,14 @@ PRESETS = {
     },
     "🟠 Orta Riskli Yetişkin": {
         "gender": "Male",
-        "age": 56.0,
-        "hypertension": 1,
+        "age": 52.0,
+        "hypertension": 0,
         "heart_disease": 0,
         "ever_married": "Yes",
         "work_type": "Self-employed",
         "Residence_type": "Urban",
-        "avg_glucose_level": 148.0,
-        "bmi": 30.5,
+        "avg_glucose_level": 138.0,
+        "bmi": 29.5,
         "smoking_status": "formerly smoked",
     },
     "🔴 Yüksek Riskli İleri Yaş Hasta": {
@@ -418,8 +418,8 @@ with tab1:
                 )
             )
             gauge_fig.update_layout(
-                height=240,
-                margin=dict(l=20, r=20, t=20, b=10),
+                height=245,
+                margin=dict(l=38, r=46, t=22, b=10),
                 paper_bgcolor="rgba(0,0,0,0)",
             )
             st.plotly_chart(gauge_fig, width="stretch")
