@@ -7,7 +7,7 @@
 
 **Makine Öğrenmesi Dönem Projesi** kapsamında geliştirilen bu proje, Kaggle **Stroke Prediction Dataset** verilerini kullanarak bireylerin inme (stroke) riskini tahmin eden uçtan uca bir makine öğrenmesi hattı ve **SHAP açıklanabilirliğine sahip Streamlit web uygulaması** sunar.
 
-- **🚀 Canlı Web Uygulaması:** [https://aerenn7-stroke-risk.streamlit.app/](https://aerenn7-stroke-risk.streamlit.app/)
+- **🚀 Canlı Web Uygulaması:** [https://aerenn7-stroke-risk.streamlit.app/](https://aerenn7-stroke-risk.streamlit.app/) *(Uygulama uyku modundaysa ekrandaki **"Yes, get this app back up!"** butonuna tıklayarak ~20 saniyede uyandırabilirsiniz.)*
 - **Veri Seti (Kaggle):** [fedesoriano/stroke-prediction-dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)
 - **Proje Raporu:** [report/PROJE_RAPORU.md](report/PROJE_RAPORU.md)
 - **Keşifçi Analiz & Modelleme Defteri:** [notebooks/01_eda_and_modeling.ipynb](notebooks/01_eda_and_modeling.ipynb)

@@ -142,6 +142,10 @@ Sağlık tarama sistemlerinde hasta bir bireyi kaçırmanın (False Negative) ma
 ### 5.2. En İyi Modelin Seçimi ve Genelleme Analizi
 En iyi model seçimi, test setine yanlılık oluşturmamak için **yalnızca 5-katlı CV ROC-AUC** metriğine göre yapılmış ve **Tuned XGBoost (CV: 0.8405)** seçilmiştir. Bağımsız test setinde elde edilen **0.8431 ROC-AUC** skoru, eğitim/CV performansıyla neredeyse birebir örtüşmekte olup modelde **aşırı öğrenme (overfitting) bulunmadığını** kanıtlamaktadır.
 
+- **PR-AUC (5x Lift) Değerlendirmesi:** Şiddetli dengesiz veri setlerinde rastgele bir sınıflandırıcının PR-AUC taban değeri pozitif sınıf oranına (`0.0489`) eşittir. Tuned XGBoost (`0.2472`) ve Tuned Logistic Regression (`0.2532`) bu taban değerinin **yaklaşık 5 katı (~5x lift)** başarım üreterek pozitif sınıfı anlamlı biçimde ayrıştırmaktadır.
+- **Doğrusal Modelin Yakın Performansı:** Basit ve doğrusal bir model olan `Tuned Logistic Regression`'ın (`0.8378` Test ROC-AUC ve en yüksek `0.2532` PR-AUC) gradient boosting modellerine çok yakın sonuç vermesi, inme riskindeki temel klinik sinyalin (`age`, `hypertension`, `avg_glucose_level`) büyük ölçüde **doğrusal ve monotonik** bir yapı sergilediğini göstermektedir.
+- **SVM ve MLP'nin Düşük Recall Nedeni:** `SVM (RBF)` (%46 Recall) ve `MLP + SMOTE` (%44 Recall) modellerinde hem hiperparametre optimizasyonu uygulanmaması hem de dengesiz veride üretilen olasılıkların dar bir alt banda sıkışarak karar eşiğinin alt sınırına (`0.10` kırpma sınırı) dayanması nedeniyle duyarlılık ilk 4 modelin (%80–82) gerisinde kalmıştır.
+
 ### 5.3. SHAP ile Model Açıklanabilirliği
 Tıbbi karar destek sistemlerinde modelin yalnızca tahmin üretmesi değil, kararının gerekçesini açıklaması da zorunludur. `TreeExplainer` ile hesaplanan global SHAP değerlerine göre modelin en baskın risk belirleyicileri klinik literatürle tam uyumludur:
 1. **Yaş (`age`):** Ortalama |SHAP| = `1.6039` (en baskın faktör)
