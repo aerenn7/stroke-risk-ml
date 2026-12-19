@@ -1,0 +1,196 @@
+{
+  "n_rows": 5110,
+  "n_cols": 12,
+  "duplicates": 0,
+  "target_counts": {
+    "0": 4861,
+    "1": 249
+  },
+  "stroke_rate_pct": 4.87,
+  "imbalance_ratio": 19.52,
+  "missing_counts": {
+    "bmi": 201
+  },
+  "bmi_missing_stroke_rate_pct": 19.9,
+  "bmi_present_stroke_rate_pct": 4.26,
+  "numeric_stats": {
+    "age": {
+      "q1": 25.0,
+      "median": 45.0,
+      "q3": 61.0,
+      "iqr": 36.0,
+      "lower_bound": -29.0,
+      "upper_bound": 115.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0,
+      "min": 0.08,
+      "max": 82.0,
+      "mean": 43.23,
+      "std": 22.61
+    },
+    "avg_glucose_level": {
+      "q1": 77.25,
+      "median": 91.88,
+      "q3": 114.09,
+      "iqr": 36.84,
+      "lower_bound": 21.98,
+      "upper_bound": 169.36,
+      "outlier_count": 627,
+      "outlier_pct": 12.27,
+      "min": 55.12,
+      "max": 271.74,
+      "mean": 106.15,
+      "std": 45.28
+    },
+    "bmi": {
+      "q1": 23.5,
+      "median": 28.1,
+      "q3": 33.1,
+      "iqr": 9.6,
+      "lower_bound": 9.1,
+      "upper_bound": 47.5,
+      "outlier_count": 110,
+      "outlier_pct": 2.24,
+      "min": 10.3,
+      "max": 97.6,
+      "mean": 28.89,
+      "std": 7.85
+    }
+  },
+  "categorical_stroke_rates": {
+    "gender": [
+      {
+        "gender": "Female",
+        "count": 2994,
+        "sum": 141,
+        "stroke_rate_pct": 4.71
+      },
+      {
+        "gender": "Male",
+        "count": 2115,
+        "sum": 108,
+        "stroke_rate_pct": 5.11
+      },
+      {
+        "gender": "Other",
+        "count": 1,
+        "sum": 0,
+        "stroke_rate_pct": 0.0
+      }
+    ],
+    "ever_married": [
+      {
+        "ever_married": "No",
+        "count": 1757,
+        "sum": 29,
+        "stroke_rate_pct": 1.65
+      },
+      {
+        "ever_married": "Yes",
+        "count": 3353,
+        "sum": 220,
+        "stroke_rate_pct": 6.56
+      }
+    ],
+    "work_type": [
+      {
+        "work_type": "Govt_job",
+        "count": 657,
+        "sum": 33,
+        "stroke_rate_pct": 5.02
+      },
+      {
+        "work_type": "Never_worked",
+        "count": 22,
+        "sum": 0,
+        "stroke_rate_pct": 0.0
+      },
+      {
+        "work_type": "Private",
+        "count": 2925,
+        "sum": 149,
+        "stroke_rate_pct": 5.09
+      },
+      {
+        "work_type": "Self-employed",
+        "count": 819,
+        "sum": 65,
+        "stroke_rate_pct": 7.94
+      },
+      {
+        "work_type": "children",
+        "count": 687,
+        "sum": 2,
+        "stroke_rate_pct": 0.29
+      }
+    ],
+    "Residence_type": [
+      {
+        "Residence_type": "Rural",
+        "count": 2514,
+        "sum": 114,
+        "stroke_rate_pct": 4.53
+      },
+      {
+        "Residence_type": "Urban",
+        "count": 2596,
+        "sum": 135,
+        "stroke_rate_pct": 5.2
+      }
+    ],
+    "smoking_status": [
+      {
+        "smoking_status": "Unknown",
+        "count": 1544,
+        "sum": 47,
+        "stroke_rate_pct": 3.04
+      },
+      {
+        "smoking_status": "formerly smoked",
+        "count": 885,
+        "sum": 70,
+        "stroke_rate_pct": 7.91
+      },
+      {
+        "smoking_status": "never smoked",
+        "count": 1892,
+        "sum": 90,
+        "stroke_rate_pct": 4.76
+      },
+      {
+        "smoking_status": "smokes",
+        "count": 789,
+        "sum": 42,
+        "stroke_rate_pct": 5.32
+      }
+    ],
+    "hypertension": [
+      {
+        "hypertension": 0,
+        "count": 4612,
+        "sum": 183,
+        "stroke_rate_pct": 3.97
+      },
+      {
+        "hypertension": 1,
+        "count": 498,
+        "sum": 66,
+        "stroke_rate_pct": 13.25
+      }
+    ],
+    "heart_disease": [
+      {
+        "heart_disease": 0,
+        "count": 4834,
+        "sum": 202,
+        "stroke_rate_pct": 4.18
+      },
+      {
+        "heart_disease": 1,
+        "count": 276,
+        "sum": 47,
+        "stroke_rate_pct": 17.03
+      }
+    ]
+  }
+}

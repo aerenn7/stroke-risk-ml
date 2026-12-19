@@ -1,0 +1,85 @@
+{
+  "expected_value": -0.692,
+  "global_importance": [
+    {
+      "feature": "age",
+      "mean_abs_shap": 1.6039
+    },
+    {
+      "feature": "avg_glucose_level",
+      "mean_abs_shap": 0.1019
+    },
+    {
+      "feature": "bmi",
+      "mean_abs_shap": 0.0733
+    },
+    {
+      "feature": "hypertension",
+      "mean_abs_shap": 0.0603
+    },
+    {
+      "feature": "work_type_Self-employed",
+      "mean_abs_shap": 0.0156
+    },
+    {
+      "feature": "gender_Female",
+      "mean_abs_shap": 0.0058
+    },
+    {
+      "feature": "ever_married_No",
+      "mean_abs_shap": 0.0019
+    },
+    {
+      "feature": "heart_disease",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "ever_married_Yes",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "work_type_Govt_job",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "work_type_Never_worked",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "gender_Male",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "work_type_Private",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "work_type_children",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "Residence_type_Rural",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "Residence_type_Urban",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "smoking_status_Unknown",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "smoking_status_formerly smoked",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "smoking_status_never smoked",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "smoking_status_smokes",
+      "mean_abs_shap": 0.0
+    }
+  ]
+}
