@@ -1,4 +1,4 @@
-# 🩺 İnme (Stroke) Riski Tahmin ve Karar Destek Sistemi
+# İnme (Stroke) Riski Tahmin ve Karar Destek Sistemi
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Canl%C4%B1%20Uygulama-FF4B4B.svg)](https://aerenn7-stroke-risk.streamlit.app/)
@@ -7,7 +7,7 @@
 
 **Makine Öğrenmesi Dönem Projesi** kapsamında geliştirilen bu proje, Kaggle **Stroke Prediction Dataset** verilerini kullanarak bireylerin inme (stroke) riskini tahmin eden uçtan uca bir makine öğrenmesi hattı ve **SHAP açıklanabilirliğine sahip Streamlit web uygulaması** sunar.
 
-- **🚀 Canlı Web Uygulaması:** [https://aerenn7-stroke-risk.streamlit.app/](https://aerenn7-stroke-risk.streamlit.app/) *(Uygulama uyku modundaysa ekrandaki **"Yes, get this app back up!"** butonuna tıklayarak ~20 saniyede uyandırabilirsiniz.)*
+- **Canlı Web Uygulaması:** [https://aerenn7-stroke-risk.streamlit.app/](https://aerenn7-stroke-risk.streamlit.app/) *(Uygulama uyku modundaysa ekrandaki **"Yes, get this app back up!"** butonuna tıklayarak ~20 saniyede uyandırabilirsiniz.)*
 - **Veri Seti (Kaggle):** [fedesoriano/stroke-prediction-dataset](https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset)
 - **Proje Raporu:** [report/PROJE_RAPORU.md](report/PROJE_RAPORU.md)
 - **Keşifçi Analiz & Modelleme Defteri:** [notebooks/01_eda_and_modeling.ipynb](notebooks/01_eda_and_modeling.ipynb)
@@ -15,7 +15,7 @@
 
 ---
 
-## 🎯 Proje Özeti ve Öne Çıkan Özellikler
+## Proje Özeti ve Öne Çıkan Özellikler
 
 - **Veri Sızıntısız (Leak-Free) Ön İşleme:** `SimpleImputer(median)`, `RobustScaler` ve `OneHotEncoder` adımları `scikit-learn ColumnTransformer` + `Pipeline` içerisinde yalnızca eğitim katmanlarına uygulanır.
 - **Sınıf Dengesizliği Çözümü (19.5:1):** Accuracy tuzağını (Dummy Baseline = %95.11 Accuracy, %0 Recall) aşmak için sınıf ağırlıklandırma (`class_weight`, `scale_pos_weight`), CV-içi `SMOTE` ve Youden's J tabanlı eşik optimizasyonu uygulanmıştır.
@@ -25,7 +25,7 @@
 
 ---
 
-## 📊 Model Karşılaştırma Sonuçları
+## Model Karşılaştırma Sonuçları
 
 | Model | Hiperparametre Optimizasyonu | 5-Fold CV ROC-AUC | Test ROC-AUC | Test PR-AUC | Recall (Duyarlılık) | Specificity | Accuracy |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -46,7 +46,7 @@
 
 ---
 
-## 📁 Klasör Yapısı
+## Klasör Yapısı
 
 ```text
 stroke-risk-ml/
@@ -58,7 +58,7 @@ stroke-risk-ml/
 │   └── raw/
 │       └── healthcare-dataset-stroke-data.csv
 ├── models/
-│   ├── best_model.joblib          # Eğitilmiş en iyi Pipeline (Tuned XGBoost)
+│   ├── best_model.joblib          # En iyi 3 optimize Pipeline paketi (XGBoost, LR, RF)
 │   ├── eda_summary.json           # EDA özet istatistikleri
 │   ├── feature_importance.json    # Global SHAP özellik önemleri
 │   └── model_comparison.json      # Tüm model & optimizasyon metrikleri
@@ -79,7 +79,7 @@ stroke-risk-ml/
 
 ---
 
-## 🚀 Kurulum ve Çalıştırma
+## Kurulum ve Çalıştırma
 
 ### 1. Ortamı Hazırlayın
 ```bash
@@ -115,5 +115,5 @@ python -m src.train_and_evaluate
 
 ---
 
-## ⚠️ Sorumluluk Reddi
+## Sorumluluk Reddi
 Bu uygulama akademik amaçlı geliştirilmiş bir makine öğrenmesi prototipidir. Üretilen risk skorları tıbbi tanı, tedavi veya profesyonel hekim görüşü yerine geçmez.
